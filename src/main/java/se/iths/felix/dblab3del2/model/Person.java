@@ -3,6 +3,8 @@ package se.iths.felix.dblab3del2.model;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 public class Person {
@@ -23,6 +25,9 @@ public class Person {
     @Column(nullable = false, length = 60)
     private double income;
 
+    @OneToMany(mappedBy = "person", fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    private List<Task> tasks;
+
     public Person() {
 
     }
@@ -32,6 +37,7 @@ public class Person {
         this.lastName = lastName;
         this.dob = dob;
         this.income = income;
+        tasks = new ArrayList<>();
     }
 
     public String getFirstName() {
@@ -48,6 +54,15 @@ public class Person {
 
     public double getIncome() {
         return income;
+    }
+
+    public List<Task> getTasks(){
+        return tasks;
+    }
+
+    public void addTask(Task task){
+        tasks.add(task);
+        task.setPerson(this);
     }
 
     @Override
