@@ -97,7 +97,7 @@ public class DbLab3Del2Application implements CommandLineRunner {
         }
     }
 
-    public void savePesron(String firstName, String lastName, LocalDate dob, double income) {
+    public void savePerson(String firstName, String lastName, LocalDate dob, double income) {
         Person person = new Person(firstName,lastName,dob
         ,income);
 
@@ -111,7 +111,7 @@ public class DbLab3Del2Application implements CommandLineRunner {
         LocalDate dob = LocalDate.parse(IO.readln("Input date of birth"));
         int income = Integer.parseInt(IO.readln("Input income"));
 
-        savePesron(firstName, lastName, dob, income);
+        savePerson(firstName, lastName, dob, income);
 
     }
 
